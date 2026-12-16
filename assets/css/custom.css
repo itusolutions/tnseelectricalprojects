@@ -1,0 +1,21 @@
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./animations.css');
+
+header nav a,
+header nav button {
+  font-size: 0.8125rem !important;
+}
+
+header nav a span:not(.material-symbols-outlined),
+header nav button span:not(.material-symbols-outlined) {
+  font-size: 0.8125rem !important;
+}
+
+header nav .material-symbols-outlined,
+header nav .fa-solid,
+header nav .fa-regular,
+header nav .fa-brands,
+header nav i[class*="fa-"] {
+  font-size: 0.875rem !important;
+}

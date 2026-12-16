@@ -1,0 +1,22 @@
+div:not(header *):not(footer *)[class*="rounded"][class*="border"],
+div:not(header *):not(footer *)[class*="rounded"][class*="shadow-"],
+div:not(header *):not(footer *)[class*="rounded"][class*="bg-"][class*="p-"],
+div:not(header *):not(footer *)[class*="rounded"][class*="bg-"][class*="overflow-hidden"],
+article:not(header *):not(footer *)[class*="rounded"],
+section:not(header *):not(footer *)[class*="rounded"][class*="border"],
+section:not(header *):not(footer *)[class*="rounded"][class*="shadow-"],
+section:not(header *):not(footer *)[class*="rounded"][class*="bg-"][class*="p-"] {
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body:not(.home-page) main div[class*="border"][class*="bg-"][class*="p-"]:not([class*="rounded"]),
+body:not(.home-page) main div[class*="shadow-"][class*="bg-"][class*="p-"]:not([class*="rounded"]),
+body:not(.home-page) main article[class*="border"][class*="bg-"][class*="p-"]:not([class*="rounded"]),
+body:not(.home-page) main article[class*="shadow-"][class*="bg-"][class*="p-"]:not([class*="rounded"]) {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
