@@ -1,4 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+    const whatsappIcon = document.createElement('i');
+    whatsappIcon.className = 'fa-brands fa-whatsapp text-xl text-[#25D366]';
+    whatsappIcon.setAttribute('aria-hidden', 'true');
+
+    const chatIcon = Array.from(link.querySelectorAll('.material-symbols-outlined'))
+      .find((icon) => icon.textContent.trim() === 'chat');
+    if (chatIcon) {
+      chatIcon.replaceWith(whatsappIcon);
+    } else if (!link.querySelector('.fa-brands.fa-whatsapp')) {
+      link.prepend(whatsappIcon);
+    }
+
+    const phoneNumber = new URL(link.href).pathname.split('/').pop();
+    const contactName = phoneNumber === '27818276288'
+      ? 'Johannes'
+      : phoneNumber === '27815507926'
+        ? 'Frans'
+        : '';
+    if (contactName) {
+      link.setAttribute('aria-label', `WhatsApp ${contactName}`);
+    }
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+
   document.querySelectorAll('footer p').forEach((paragraph) => {
     const phoneLink = Array.from(paragraph.children).find((element) =>
       element.matches('a[href^="tel:"]')

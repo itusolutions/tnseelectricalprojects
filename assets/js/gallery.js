@@ -2,75 +2,76 @@
 // Gallery image drawer
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    const electricalProjectItems = [
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(2).jpg", category: "Lighting & fixtures", title: "Decorative pendant lighting", caption: "Finished pendant lights in a residential interior." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(11).jpg", category: "Lighting & fixtures", title: "Ceiling light installation", caption: "An electrician fitting a ceiling light." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(12).jpg", category: "Lighting & fixtures", title: "Lighting project team", caption: "TNSE team members at an interior lighting project." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(13).jpg", category: "Lighting & fixtures", title: "Chandelier installation", caption: "A technician assembling a decorative ceiling light." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(15).jpg", category: "Lighting & fixtures", title: "Ceiling fixture fitting", caption: "An electrician installing a ceiling fixture." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(19).jpg", category: "Lighting & fixtures", title: "Feature light fitting", caption: "A technician fitting a decorative light." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(25).jpg", category: "Lighting & fixtures", title: "Finished ceiling lighting", caption: "Completed ceiling lighting in an interior." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(28).jpg", category: "Lighting & fixtures", title: "Interior lighting project", caption: "Interior ceiling and lighting work." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(29).jpg", category: "Lighting & fixtures", title: "Cove lighting", caption: "Ceiling with installed cove and feature lighting." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(30).jpg", category: "Lighting & fixtures", title: "Ceiling lighting completion", caption: "Finished ceiling lighting and interior details." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(3).jpg", category: "Backup power & distribution", title: "Inverter and distribution board", caption: "Wall-mounted inverter, battery and distribution equipment." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(14).jpg", category: "Backup power & distribution", title: "Backup power equipment", caption: "Installed inverter and battery system." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(16).jpg", category: "Backup power & distribution", title: "Backup system inspection", caption: "A technician checking an inverter and battery system." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(17).jpg", category: "Backup power & distribution", title: "Inverter system installation", caption: "Technician working beside installed power equipment." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(26).jpg", category: "Backup power & distribution", title: "Inverter and battery system", caption: "Installed backup power equipment." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(27).jpg", category: "Backup power & distribution", title: "Power system connection", caption: "Inverter and distribution components mounted on site." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(6).jpg", category: "Gate automation", title: "Gate motor installation", caption: "Technician working on an automated gate motor." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(7).jpg", category: "Gate automation", title: "Gate motor servicing", caption: "Close-up of work on a gate motor system." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(8).jpg", category: "Gate automation", title: "Gate control work", caption: "Technician working with gate automation equipment." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(1).jpg", category: "Cabling & site work", title: "Exterior project access", caption: "On-site work at an exterior building." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(4).jpg", category: "Cabling & site work", title: "Interior installation preparation", caption: "Technician preparing an interior work area." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(5).jpg", category: "Cabling & site work", title: "Outdoor field work", caption: "Project site work with safety equipment." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(9).jpg", category: "Cabling & site work", title: "Outdoor cable work", caption: "Technician preparing cable at an outdoor site." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(10).jpg", category: "Cabling & site work", title: "Cable preparation", caption: "Cable preparation during an on-site project." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(18).jpg", category: "Cabling & site work", title: "Ceiling installation preparation", caption: "Technician preparing an interior ceiling installation." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(20).jpg", category: "Cabling & site work", title: "Exterior work at height", caption: "Technician working at an exterior building." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(21).jpg", category: "Cabling & site work", title: "Exterior installation work", caption: "Elevated access for exterior project work." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(22).jpg", category: "Cabling & site work", title: "Elevated pole site work", caption: "Work platform set up beside an outdoor pole." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(23).jpg", category: "Cabling & site work", title: "Wall preparation", caption: "Wall preparation during an interior project." },
-        { src: "https://www.tnse.co.za/assets/images/projects/electrical/tnse%20(24).jpg", category: "Cabling & site work", title: "Interior wall installation", caption: "Technician working on an interior wall." }
+    const createGalleryItem = (directory, number, category, title, caption) => ({
+        src: `https://www.tnse.co.za/assets/images/${directory}/tnse%20(${number}).jpg`,
+        category,
+        title,
+        caption
+    });
+
+    const projectPhotoGroups = [
+        {
+            directory: "projects/electrical",
+            category: "Distribution boards & wiring",
+            title: "Distribution board and wiring",
+            caption: "Electrical panels, circuit protection, wall wiring and related installation work.",
+            numbers: [1, 11, 13, 16, 17, 18, 19, 32, 42, 50, 57, 62, 78, 88, 89, 90, 91, 95, 101, 102, 103, 104, 105, 106, 107, 108, 112, 115, 116, 117, 123, 126, 145]
+        },
+        {
+            directory: "projects/electrical",
+            category: "Interior lighting",
+            title: "Lighting installation",
+            caption: "Ceiling fixtures, recessed lights, feature lighting and fixture installation work.",
+            numbers: [14, 15, 21, 22, 29, 30, 34, 35, 37, 39, 41, 43, 44, 45, 48, 52, 53, 54, 55, 59, 60, 61, 64, 69, 70, 83, 92, 96, 142, 146, 148, 149, 153, 156, 163, 165, 166, 168]
+        },
+        {
+            directory: "projects/electrical",
+            category: "Gate & access work",
+            title: "Gate and access installation",
+            caption: "Access gates, gate hardware, controls and related installation work.",
+            numbers: [2, 3, 4, 7, 8, 12, 80, 100, 119, 127, 133, 138, 139, 140, 141]
+        },
+        {
+            directory: "projects/electrical",
+            category: "Site installations & cabling",
+            title: "Electrical site and cabling work",
+            caption: "Outdoor installations, cable routes, building work and electrical infrastructure.",
+            numbers: [5, 6, 9, 10, 23, 27, 28, 33, 36, 38, 46, 47, 49, 58, 63, 65, 68, 75, 82, 86, 87, 93, 113, 114, 118, 120, 122, 124, 125, 128, 130, 134, 135, 136, 137, 144, 155, 158, 160, 161, 162, 164]
+        },
+        {
+            directory: "projects/electrical",
+            category: "Electrical testing & maintenance",
+            title: "Electrical testing and maintenance",
+            caption: "Technicians inspecting, testing or servicing electrical equipment and site wiring.",
+            numbers: [40, 56, 67, 71, 72, 73, 76, 77, 85, 121, 159]
+        },
+        {
+            directory: "solar/installations",
+            category: "Rooftop solar panels",
+            title: "Rooftop solar installation",
+            caption: "Photovoltaic panels and rooftop solar installation work.",
+            numbers: [24, 26, 74, 81, 84, 94, 129, 131, 132, 143]
+        },
+        {
+            directory: "solar/installations",
+            category: "Inverters & backup equipment",
+            title: "Inverter and backup power",
+            caption: "Wall-mounted inverter, battery and backup-power equipment.",
+            numbers: [20, 25, 31, 51, 66, 79, 97, 98, 99, 109, 110, 111, 147, 157, 167]
+        }
     ];
-    const solarProjectItems = [
-        { src: "https://www.tnse.co.za/assets/images/solar/installations/tnse%20(3).jpg", category: "Inverters & battery storage", title: "Solar inverter and battery installation", caption: "Hybrid solar inverter, battery storage and protective distribution equipment." },
-        { src: "https://www.tnse.co.za/assets/images/solar/installations/tnse%20(16).jpg", category: "Inverters & battery storage", title: "Solar backup system inspection", caption: "Technician checking installed inverter, battery and protection equipment." },
-        { src: "https://www.tnse.co.za/assets/images/solar/installations/tnse%20(26).jpg", category: "Inverters & battery storage", title: "Hybrid inverter and storage system", caption: "Installed solar inverter, battery storage and distribution components." }
-    ];
-    const imageSources = [
-    "https://www.tnse.co.za/assets/images/gallery/tnse (1).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (2).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (3).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (4).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (5).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (6).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (7).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (8).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (9).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (10).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (11).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (12).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (13).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (14).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (15).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (16).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (17).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (18).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (19).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (20).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (21).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (22).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (23).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (24).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (25).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (26).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (27).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (28).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (29).jpg",
-    "https://www.tnse.co.za/assets/images/gallery/tnse (30).jpg"
-];
+    const projectItemsFor = (groups) => groups.flatMap((group) =>
+        group.numbers.map((number) => createGalleryItem(
+            group.directory,
+            number,
+            group.category,
+            `${group.title} photo ${number}`,
+            group.caption
+        ))
+    );
+    const electricalProjectItems = projectItemsFor(projectPhotoGroups.filter((group) => group.directory === "projects/electrical"));
+    const solarProjectItems = projectItemsFor(projectPhotoGroups.filter((group) => group.directory === "solar/installations"));
+    const allProjectItems = [...electricalProjectItems, ...solarProjectItems];
     const electricalProjectGallery = document.querySelector("#electricalProjectGallery");
     const solarProjectGallery = document.querySelector("#solarProjectGallery");
     const projectGallery = electricalProjectGallery || solarProjectGallery;
@@ -79,13 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const galleryCatalog = drawer?.dataset.galleryCatalog;
     const galleryItems = solarProjectGallery || galleryCatalog === "solar"
         ? solarProjectItems
-        : electricalProjectGallery || galleryCatalog === "electrical"
-            ? electricalProjectItems
-            : imageSources.map((src, index) => ({
-        src,
-        title: `Gallery Project ${index + 1}`,
-        caption: `High-standard electrical installation project capture #${index + 1}.`
-    }));
+        : galleryCatalog === "all"
+            ? allProjectItems
+            : electricalProjectGallery || galleryCatalog === "electrical"
+                ? electricalProjectItems
+                : allProjectItems;
     window.galleryItems = galleryItems;
 
     const drawerCategoryFilters = document.querySelector("#drawerCategoryFilters");
