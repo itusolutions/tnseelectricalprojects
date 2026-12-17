@@ -2,6 +2,147 @@
 @import url('./components.css');
 @import url('./animations.css');
 
+:root {
+  color-scheme: light;
+  --tnse-main-background: #f8fafc;
+  --tnse-main-foreground: #0f172a;
+  --tnse-main-section: #ffffff;
+  --tnse-main-section-alt: #f1f5f9;
+  --tnse-main-raised: #e2e8f0;
+  --tnse-main-muted: #475569;
+  --tnse-main-border: #cbd5e1;
+  --tnse-main-link: #92400e;
+  --tnse-main-overlay: rgb(255 255 255 / 90%);
+}
+
+html.dark {
+  color-scheme: dark;
+  --tnse-main-background: #020617;
+  --tnse-main-foreground: #e2e8f0;
+  --tnse-main-section: #0b1220;
+  --tnse-main-section-alt: #1e293b;
+  --tnse-main-raised: #111827;
+  --tnse-main-muted: #cbd5e1;
+  --tnse-main-border: #334155;
+  --tnse-main-link: #fbbf24;
+  --tnse-main-overlay: rgb(2 6 23 / 90%);
+}
+
+main {
+  background-color: var(--tnse-main-background);
+  color: var(--tnse-main-foreground);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+html:not(.dark) main > section:nth-of-type(odd),
+html.dark main > section:nth-of-type(odd) {
+  background-color: var(--tnse-main-section) !important;
+  transition: background-color 240ms ease;
+}
+
+html:not(.dark) main > section:nth-of-type(even),
+html.dark main > section:nth-of-type(even) {
+  background-color: var(--tnse-main-section-alt) !important;
+}
+
+html:not(.dark) main :is(
+  [class~="bg-slate-950"],
+  [class~="bg-slate-900"],
+  [class~="bg-slate-800"],
+  [class~="bg-black"],
+  [class*="bg-slate-950/"],
+  [class*="bg-slate-900/"],
+  [class*="bg-slate-800/"],
+  [class*="bg-black/"]
+) {
+  background-color: var(--tnse-main-overlay) !important;
+}
+
+html.dark main :is(
+  [class~="bg-white"],
+  [class~="bg-slate-50"],
+  [class~="bg-slate-100"],
+  [class~="bg-slate-200"],
+  [class*="bg-white/"],
+  [class*="bg-slate-50/"],
+  [class*="bg-slate-100/"],
+  [class*="bg-slate-200/"]
+) {
+  background-color: var(--tnse-main-raised) !important;
+}
+
+html:not(.dark) main :is(
+  [class~="text-white"],
+  [class~="text-slate-50"],
+  [class~="text-slate-100"],
+  [class~="text-slate-200"],
+  [class~="text-slate-300"],
+  [class~="text-slate-400"],
+  [class~="text-slate-500"],
+  [class~="text-slate-600"],
+  [class~="text-slate-700"],
+  [class~="text-slate-800"],
+  [class~="text-slate-900"]
+) {
+  color: var(--tnse-main-foreground) !important;
+}
+
+html.dark main :is(
+  [class~="text-slate-400"],
+  [class~="text-slate-500"],
+  [class~="text-slate-600"],
+  [class~="text-slate-700"],
+  [class~="text-slate-800"],
+  [class~="text-slate-900"]
+) {
+  color: var(--tnse-main-muted) !important;
+}
+
+html:not(.dark) main :is(
+  [class~="text-amber-300"],
+  [class~="text-amber-400"],
+  [class~="text-amber-500"],
+  [class~="text-amber-600"]
+) {
+  color: #92400e !important;
+}
+
+html.dark main :is(
+  [class~="text-amber-300"],
+  [class~="text-amber-400"],
+  [class~="text-amber-500"],
+  [class~="text-amber-600"]
+) {
+  color: #fbbf24 !important;
+}
+
+main a {
+  color: var(--tnse-main-link);
+}
+
+main hr {
+  border-color: var(--tnse-main-border);
+}
+
+.footer-contact-phone {
+  display: inline;
+}
+
+.footer-contact-phone-break {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .footer-contact-phone {
+    display: block;
+    min-width: 0;
+  }
+
+  .footer-contact-phone-break {
+    display: block;
+  }
+}
+
 header nav a,
 header nav button {
   font-size: 0.8125rem !important;

@@ -359,8 +359,8 @@
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -6% 0px"
+      threshold: 0.01,
+      rootMargin: "0px 0px -24px 0px"
     });
 
     elements.forEach((element) => observer.observe(element));
